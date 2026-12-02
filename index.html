@@ -23,7 +23,7 @@
             }
         }
     </script>
-    <!-- Google Fonts: Plus Jakarta Sans, IBM Plex Sans Thai & JetBrains Mono -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -46,7 +46,6 @@
                 radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
                 radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
         }
-        /* Custom subtle scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
@@ -80,7 +79,6 @@
                     <div class="flex items-center gap-2">
                         <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">IT Service Desk</span>
                         <span class="hidden md:inline-flex items-center text-[11px] font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-md border border-indigo-500/20">INC PORTAL</span>
-                        <!-- Connection Pill -->
                         <button id="connection-badge" onclick="openSettingsModal()" title="คลิกเพื่อตั้งค่า Google Apps Script URL" class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-500/25 hover:opacity-80 transition cursor-pointer">
                             <span id="connection-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                             <span id="connection-text">Demo Mode (Local)</span>
@@ -92,25 +90,21 @@
 
             <!-- Right Controls -->
             <div class="flex items-center gap-2">
-                <!-- Sync Button -->
                 <button id="sync-btn" onclick="syncTickets(true)" title="ซิงก์ข้อมูลล่าสุดจาก Google Sheets" class="p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-1.5 transition cursor-pointer">
                     <i id="sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                     <span class="hidden lg:inline">ซิงก์ข้อมูล</span>
                 </button>
 
-                <!-- API Settings Button -->
                 <button onclick="openSettingsModal()" title="ตั้งค่า Google Sheets Web App URL" class="p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="database" class="w-3.5 h-3.5"></i>
                     <span class="hidden md:inline">ตั้งค่า API</span>
                 </button>
 
-                <!-- Dark / Light Theme Toggle -->
                 <button onclick="toggleTheme()" title="สลับโหมดสีหน้าจอ (Light / Dark)" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer">
-                    <i id="theme-icon-dark" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-                    <i id="theme-icon-light" data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                 </button>
 
-                <!-- Primary CTA -->
                 <button onclick="openCreateModal()" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-600 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-glow transition cursor-pointer">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>เปิด Ticket แจ้งปัญหา</span>
@@ -126,7 +120,6 @@
 
         <!-- Hero Executive Banner -->
         <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 dark:from-slate-900 dark:via-indigo-950/90 dark:to-slate-900 text-white p-6 sm:p-7 border border-indigo-500/20 shadow-soft">
-            <!-- Decorative Glow Orbs -->
             <div class="absolute -top-24 -right-24 w-72 h-72 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 left-1/3 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -134,7 +127,7 @@
                 <div class="space-y-2 max-w-2xl">
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-indigo-200 backdrop-blur-md">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span>IT Support พร้อมให้บริการ • ออกเลข INC อัตโนมัติทันที</span>
+                        <span>IT Support พร้อมให้บริการ • ออกเลข INC และอัปโหลดรูปภาพได้ทันที</span>
                     </div>
                     <h1 class="text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-white">
                         ศูนย์แจ้งปัญหาด้านไอทีและติดตามสถานะ Incident (INC)
@@ -167,7 +160,7 @@
                     <i data-lucide="cloud-off" class="w-5 h-5"></i>
                 </div>
                 <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                    <strong class="text-slate-900 dark:text-white">โหมดทดสอบ (Local Storage):</strong> ข้อมูลจะเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น หากต้องการให้พนักงานและทีม IT ใช้งานร่วมกันผ่าน Google Sheets ให้คลิก <strong>"ตั้งค่า API"</strong>
+                    <strong class="text-slate-900 dark:text-white">โหมดทดสอบ (Local Storage):</strong> ข้อมูลจะเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น หากต้องการเชื่อมต่อ Google Sheets ให้คลิก <strong>"ตั้งค่า API"</strong>
                 </div>
             </div>
             <button onclick="openSettingsModal()" class="shrink-0 text-xs font-semibold bg-slate-900 dark:bg-indigo-600 hover:opacity-90 text-white px-4 py-2 rounded-xl transition cursor-pointer">
@@ -179,7 +172,6 @@
         <!-- BENTO KPI CARDS (4 METRICS)                                       -->
         <!-- ================================================================= -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Total -->
             <div onclick="filterByStatus('ALL')" class="group relative bg-white dark:bg-slate-900/90 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/60 shadow-soft transition-all cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ticket ทั้งหมด</span>
@@ -196,7 +188,6 @@
                 </div>
             </div>
 
-            <!-- Open -->
             <div onclick="filterByStatus('Open')" class="group relative bg-white dark:bg-slate-900/90 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500/60 shadow-soft transition-all cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">รอดำเนินการ (Open)</span>
@@ -213,7 +204,6 @@
                 </div>
             </div>
 
-            <!-- In Progress -->
             <div onclick="filterByStatus('In Progress')" class="group relative bg-white dark:bg-slate-900/90 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/60 shadow-soft transition-all cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">กำลังแก้ไข (In Progress)</span>
@@ -230,7 +220,6 @@
                 </div>
             </div>
 
-            <!-- Resolved -->
             <div onclick="filterByStatus('Resolved')" class="group relative bg-white dark:bg-slate-900/90 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500/60 shadow-soft transition-all cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">แก้ไขสำเร็จ (Resolved)</span>
@@ -272,13 +261,11 @@
 
                 <!-- Search, Priority & View Mode Switcher -->
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-                    <!-- Search Input -->
                     <div class="relative flex-1 sm:w-64">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input id="search-input" type="text" oninput="renderTickets()" placeholder="ค้นหา INC, หัวข้อ, ชื่อผู้แจ้ง..." class="w-full pl-9 pr-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        <input id="search-input" type="text" oninput="renderTickets()" placeholder="ค้นหา INC, หัวข้อ, ชื่อผู้แจ้ง, IT..." class="w-full pl-9 pr-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                     </div>
 
-                    <!-- Priority Filter -->
                     <select id="priority-filter" onchange="renderTickets()" class="px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
                         <option value="ALL">ความเร่งด่วน: ทั้งหมด</option>
                         <option value="Critical">Critical (ด่วนที่สุด)</option>
@@ -287,7 +274,7 @@
                         <option value="Low">Low (ต่ำ)</option>
                     </select>
 
-                    <!-- View Toggle (Table vs Grid Cards) -->
+                    <!-- View Toggle -->
                     <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
                         <button id="view-table-btn" onclick="setViewMode('table')" title="มุมมองตาราง (Table View)" class="p-1.5 rounded-lg transition cursor-pointer">
                             <i data-lucide="list" class="w-4 h-4"></i>
@@ -309,7 +296,7 @@
                             <th class="py-3.5 px-4">ผู้แจ้ง / แผนก</th>
                             <th class="py-3.5 px-4">ความเร่งด่วน & SLA</th>
                             <th class="py-3.5 px-4">สถานะ</th>
-                            <th class="py-3.5 px-4">ผู้รับผิดชอบ</th>
+                            <th class="py-3.5 px-4">IT ผู้รับเคส</th>
                             <th class="py-3.5 px-5 text-right">จัดการ</th>
                         </tr>
                     </thead>
@@ -349,11 +336,11 @@
     <!-- Footer -->
     <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 dark:text-slate-500">
         <span>IT Service Desk & Incident Management Portal • Enterprise Edition</span>
-        <span>รองรับการเชื่อมต่อ Google Sheets & Apps Script API</span>
+        <span>รองรับ Google Sheets, Google Drive Image Upload & Apps Script API</span>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: CREATE TICKET (เปิด Ticket แจ้งปัญหาใหม่)                     -->
+    <!-- MODAL 1: CREATE TICKET (เปิด Ticket แจ้งปัญหา + อัปโหลดรูปจริง)        -->
     <!-- ===================================================================== -->
     <div id="create-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="animate-pop bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
@@ -365,7 +352,7 @@
                     </div>
                     <div>
                         <h2 class="text-base font-bold text-slate-900 dark:text-white">เปิด Ticket แจ้งปัญหาทีม IT</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">ระบบจะออกหมายเลข <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">INC-2026-XXXX</span> ทันทีหลังส่งข้อมูล</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">ระบบจะออกหมายเลข <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">INC-2026-XXXX</span> และบันทึกรูปภาพแนบอัตโนมัติ</p>
                     </div>
                 </div>
                 <button onclick="closeCreateModal()" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl transition cursor-pointer">
@@ -398,11 +385,11 @@
                     </div>
                 </div>
 
-                <!-- Interactive Category Cards -->
+                <!-- Category Cards -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">หมวดหมู่ปัญหา (Category) <span class="text-rose-500">*</span></label>
                     <input type="hidden" id="req-category" value="Hardware">
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="category-selector">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                         <button type="button" onclick="selectCategory('Hardware')" data-cat="Hardware" class="cat-card flex items-center gap-2.5 p-3 rounded-xl border text-left transition cursor-pointer">
                             <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"><i data-lucide="laptop" class="w-4 h-4"></i></div>
                             <div>
@@ -448,14 +435,14 @@
                     </div>
                 </div>
 
-                <!-- Interactive Priority Selector with Live SLA -->
+                <!-- Priority Selector -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">ระดับความเร่งด่วน (Priority & SLA)</label>
                         <span id="sla-preview-badge" class="text-[11px] font-mono font-semibold text-indigo-600 dark:text-indigo-400">เป้าหมาย SLA: แก้ไขภายใน 8 ชม.</span>
                     </div>
                     <input type="hidden" id="req-priority" value="Medium">
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="priority-selector">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         <button type="button" onclick="selectPriority('Low')" data-prio="Low" class="prio-card p-2.5 rounded-xl border text-center transition cursor-pointer">
                             <div class="text-xs font-bold">Low (ต่ำ)</div>
                             <div class="text-[10px] text-slate-400 mt-0.5">SLA 24 ชม.</div>
@@ -487,17 +474,31 @@
                         <textarea id="req-description" rows="3" required placeholder="อธิบายอาการที่พบ ช่วงเวลาที่เกิดปัญหา หรือหมายเลขทรัพย์สิน (Asset Tag)..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                     </div>
 
-                    <!-- Attachment Dropzone -->
+                    <!-- Real Image Upload & Preview -->
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">แนบภาพหน้าจอ / ไฟล์ประกอบ (ถ้ามี)</label>
-                        <label class="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-xl cursor-pointer transition">
-                            <div class="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
-                                <i data-lucide="paperclip" class="w-4 h-4 text-indigo-500"></i>
-                                <span id="file-name-display">คลิกเพื่อเลือกไฟล์ภาพหน้าจอ (PNG, JPG, PDF)</span>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">แนบภาพหน้าจอปัญหา (อัปโหลดเข้า Google Drive อัตโนมัติ)</label>
+                        <label id="file-drop-label" class="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-xl cursor-pointer transition">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400 min-w-0">
+                                <i data-lucide="image-plus" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                                <span id="file-name-display" class="truncate">คลิกเพื่อเลือกรูปภาพหน้าจอ (PNG, JPG, WEBP)</span>
                             </div>
-                            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">เลือกไฟล์</span>
-                            <input type="file" id="req-file" onchange="handleFileSelect(this)" class="hidden">
+                            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 shrink-0 ml-2">เลือกรูปภาพ</span>
+                            <input type="file" id="req-file" accept="image/*" onchange="handleFileSelect(this)" class="hidden">
                         </label>
+
+                        <!-- Upload Thumbnail Preview -->
+                        <div id="upload-preview-box" class="hidden mt-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img id="upload-preview-img" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover border border-slate-200 dark:border-slate-600 shrink-0">
+                                <div class="min-w-0">
+                                    <p id="upload-preview-name" class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">image.png</p>
+                                    <p id="upload-preview-size" class="text-[11px] text-emerald-600 dark:text-emerald-400">พร้อมอัปโหลดเข้า Google Drive</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="clearSelectedImage()" class="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg transition cursor-pointer" title="ลบรูปภาพนี้">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -529,7 +530,6 @@
             <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">เปิด Ticket สำเร็จเรียบร้อย!</h3>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">ระบบได้ส่งเรื่องไปยังทีม IT Support และออกหมายเลขติดตามงานแล้ว</p>
 
-            <!-- INC Ticket Card -->
             <div class="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 space-y-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">หมายเลขติดตามงาน (Incident Number)</span>
                 <div class="flex items-center justify-center gap-2.5">
@@ -552,7 +552,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 3: TICKET DETAIL & IT SUPPORT CONSOLE (อัปเดตสถานะ & Timeline)  -->
+    <!-- MODAL 3: TICKET DETAIL & IT SUPPORT CONSOLE (ดูรูปแนบ + อัปเดตสถานะ)  -->
     <!-- ===================================================================== -->
     <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="animate-pop bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-4xl w-full border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
@@ -589,8 +589,8 @@
             </div>
 
             <!-- Main Content Grid -->
-            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[75vh] overflow-y-auto">
-                <!-- Left Column: Ticket Info & Timeline -->
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[76vh] overflow-y-auto">
+                <!-- Left Column: Ticket Info, Image Viewer & Timeline -->
                 <div class="lg:col-span-7 space-y-5">
                     <div>
                         <h3 id="detail-subject" class="text-lg font-bold text-slate-900 dark:text-white leading-snug">หัวข้อปัญหา</h3>
@@ -602,12 +602,32 @@
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
                         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">รายละเอียดปัญหาที่แจ้ง</div>
                         <p id="detail-description" class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">-</p>
-                        <div id="detail-attachment-box" class="hidden pt-2 mt-2 border-t border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs text-indigo-600 dark:text-indigo-400 font-medium">
-                            <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
-                            <span id="detail-attachment-name"></span>
+
+                        <!-- Interactive Attached Image Viewer -->
+                        <div id="detail-image-viewer" class="hidden pt-3 mt-3 border-t border-slate-200 dark:border-slate-700 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                                    <i data-lucide="image" class="w-4 h-4 text-indigo-500"></i> รูปภาพประกอบที่แนบมา
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="openLightbox()" class="inline-flex items-center gap-1 text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg transition cursor-pointer">
+                                        <i data-lucide="maximize-2" class="w-3 h-3"></i> ขยายเต็มจอ
+                                    </button>
+                                    <a id="detail-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-indigo-600 px-2.5 py-1 rounded-lg transition">
+                                        <i data-lucide="external-link" class="w-3 h-3"></i> เปิดใน Drive
+                                    </a>
+                                </div>
+                            </div>
+                            <div onclick="openLightbox()" class="relative group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 cursor-zoom-in">
+                                <img id="detail-attached-img" src="" alt="Attached Screenshot" onerror="handleDetailImgError()" class="w-full max-h-60 object-contain mx-auto transition group-hover:scale-[1.01]">
+                                <div id="detail-img-fallback" class="hidden p-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                                    <i data-lucide="file-image" class="w-7 h-7 mx-auto mb-1.5 text-indigo-500"></i>
+                                    <p id="detail-img-fallback-text">คลิกปุ่ม "เปิดใน Drive" ด้านบนเพื่อดูรูปภาพฉบับเต็ม</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -631,7 +651,7 @@
                             </div>
                             <div>
                                 <h4 class="text-sm font-bold text-slate-900 dark:text-white">IT Support Console</h4>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">อัปเดตสถานะการแก้ไขและบันทึกผล</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">ระบุชื่อผู้รับเคส อัปเดตสถานะ และปิดงาน</p>
                             </div>
                         </div>
 
@@ -647,13 +667,9 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">ผู้รับผิดชอบ (IT Assignee)</label>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">IT ผู้รับเคส (Assignee)</label>
                             <select id="edit-assignee" class="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="รอการมอบหมาย (Unassigned)">รอการมอบหมาย (Unassigned)</option>
-                                <option value="คุณนนทกร (IT Infrastructure)">คุณนนทกร (IT Infrastructure)</option>
-                                <option value="คุณพิมพ์ชนก (Application Support)">คุณพิมพ์ชนก (Application Support)</option>
-                                <option value="คุณธนวัฒน์ (Helpdesk & Hardware)">คุณธนวัฒน์ (Helpdesk & Hardware)</option>
-                                <option value="คุณกิตติพงศ์ (Network & Security)">คุณกิตติพงศ์ (Network & Security)</option>
+                                <!-- Populated via IT_STAFF_LIST -->
                             </select>
                         </div>
 
@@ -673,7 +689,17 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 4: GOOGLE APPS SCRIPT API SETTINGS (ตั้งค่าเชื่อมต่อ Sheets)     -->
+    <!-- MODAL 4: IMAGE LIGHTBOX (ขยายดูรูปเต็มจอ)                              -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[60] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="fixed top-5 right-5 p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full transition cursor-pointer">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Full Image" onclick="event.stopPropagation()" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain">
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: GOOGLE APPS SCRIPT API SETTINGS (ตั้งค่าเชื่อมต่อ Sheets)     -->
     <!-- ===================================================================== -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="animate-pop bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-slate-800">
@@ -694,7 +720,7 @@
             <div class="p-6 space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Google Apps Script Web App URL (ลงท้ายด้วย /exec)</label>
-                    <input type="url" id="settings-api-url" placeholder="https://script.google.com/macros/s/AKfycbyOlP-8DgBEYZyl1Asm0V7Unxs_TKu4mFLywzDVnrgDWxCkZEtkQsKQO4CwhQMDbCc6/exec" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="url" id="settings-api-url" placeholder="https://script.google.com/macros/s/AKfycbx.../exec" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     <p class="text-[11px] text-slate-400 mt-1.5">หากปล่อยว่างไว้ ระบบจะทำงานในโหมดทดสอบ (LocalStorage) อัตโนมัติ</p>
                 </div>
 
@@ -730,15 +756,25 @@
         // =========================================================================
         // 1. CONFIGURATION & CONSTANTS
         // =========================================================================
-        // วาง Web App URL (/exec) ของคุณตรงนี้เพื่อให้ทุกคนใช้งานร่วมกันได้ทันที
-        const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3AlW60FM4iLylbVtjtAOW52UX7LsmTvRADPNENhJhRURNufB5nhDc0w26vJfj10qP/exec";
+        const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwm7gO5DwC0luaLdYESEqkyFNuy815N-I7PH-hoAXUouh2Pw0k4WlwZr6HBObbNl0rn/exec";
         const API_URL_STORAGE_KEY = 'it_helpdesk_gas_url_v1';
-        const STORAGE_KEY = 'it_helpdesk_tickets_2026_v1';
+        const STORAGE_KEY = 'it_helpdesk_tickets_2026_v2';
         const THEME_STORAGE_KEY = 'it_helpdesk_theme_v1';
 
+        // รายชื่อเจ้าหน้าที่ทีม IT (สามารถแก้ไขเพิ่ม/ลดรายชื่อตรงนี้ได้ทันที)
+        const IT_STAFF_LIST = [
+            'รอการมอบหมาย (Unassigned)',
+            'คุณนนทกร (IT Infrastructure)',
+            'คุณพิมพ์ชนก (Application Support)',
+            'คุณธนวัฒน์ (Helpdesk & Hardware)',
+            'คุณกิตติพงศ์ (Network & Security)'
+        ];
+
         let currentStatusFilter = 'ALL';
-        let currentViewMode = 'table'; // 'table' or 'grid'
+        let currentViewMode = 'table';
         let cachedTickets = [];
+        let pendingUploadFile = null;
+        let currentLightboxUrl = '';
 
         const SLA_MAP = {
             'Critical': { label: 'Critical (ด่วนที่สุด)', sla: 'แก้ไขภายใน 1 ชม.', dot: 'bg-rose-500', badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20' },
@@ -755,25 +791,6 @@
 
         const DEFAULT_TICKETS = [
             {
-                id: 'INC-2026-0003',
-                subject: 'ไม่สามารถเชื่อมต่อ Corporate VPN จากภายนอกออฟฟิศได้ (Error 809)',
-                description: 'พยายามเชื่อมต่อ FortiClient VPN จากที่บ้านแล้วขึ้นแจ้งเตือน Unable to establish the VPN connection รบกวนตรวจสอบสิทธิ์และ Certificate ให้ด้วยครับ',
-                category: 'Network & VPN',
-                priority: 'High',
-                status: 'In Progress',
-                requester: 'ธนากร วัฒนากูล',
-                department: 'Finance & Accounting',
-                contact: 'ต่อ 315 / thanakorn@company.co.th',
-                assignee: 'คุณกิตติพงศ์ (Network & Security)',
-                attachment: 'vpn_error_809.png',
-                resolution: 'กำลังตรวจสอบ Firewall Policy และรีเซ็ต VPN Token',
-                createdAt: '01/12/2026 09:15',
-                logs: [
-                    { time: '01/12/2026 09:15', actor: 'ระบบอัตโนมัติ', action: 'สร้าง Ticket และออกหมายเลข INC-2026-0003 เรียบร้อยแล้ว' },
-                    { time: '01/12/2026 09:28', actor: 'คุณกิตติพงศ์ (Network & Security)', action: 'เปลี่ยนสถานะเป็น "In Progress" — กำลังตรวจสอบ Firewall Policy และรีเซ็ต VPN Token' }
-                ]
-            },
-            {
                 id: 'INC-2026-0002',
                 subject: 'ขอติดตั้งโปรแกรม Microsoft Visio และขอสิทธิ์เข้า Folder บัญชี',
                 description: 'รบกวนติดตั้งโปรแกรม Visio สำหรับเขียน Workflow งาน และขอสิทธิ์ Read/Write ที่ \\\\fileserver\\Accounting_2026',
@@ -784,6 +801,8 @@
                 department: 'Operations & Supply Chain',
                 contact: 'ต่อ 208',
                 assignee: 'รอการมอบหมาย (Unassigned)',
+                imageUrl: '',
+                driveLink: '',
                 attachment: '',
                 resolution: '',
                 createdAt: '01/12/2026 10:40',
@@ -802,18 +821,20 @@
                 department: 'Human Resources (HR)',
                 contact: 'ต่อ 112',
                 assignee: 'คุณธนวัฒน์ (Helpdesk & Hardware)',
+                imageUrl: '',
+                driveLink: '',
                 attachment: '',
                 resolution: 'รีสตาร์ท Print Spooler และตั้งค่า Static IP ให้เครื่องพิมพ์ใหม่ ทดสอบพิมพ์ผ่านเรียบร้อย',
                 createdAt: '30/11/2026 14:20',
                 logs: [
                     { time: '30/11/2026 14:20', actor: 'ระบบอัตโนมัติ', action: 'สร้าง Ticket และออกหมายเลข INC-2026-0001 เรียบร้อยแล้ว' },
-                    { time: '30/11/2026 15:05', actor: 'คุณธนวัฒน์ (Helpdesk & Hardware)', action: 'เปลี่ยนสถานะเป็น "Resolved" — รีสตาร์ท Print Spooler และตั้งค่า Static IP ให้เครื่องพิมพ์ใหม่ ทดสอบพิมพ์ผ่านเรียบร้อย' }
+                    { time: '30/11/2026 15:05', actor: 'คุณธนวัฒน์ (Helpdesk & Hardware)', action: 'เปลี่ยนสถานะเป็น "Resolved" — รีสตาร์ท Print Spooler และตั้งค่า Static IP ให้เครื่องพิมพ์ใหม่' }
                 ]
             }
         ];
 
         // =========================================================================
-        // 2. THEME & VIEW MODE MANAGEMENT
+        // 2. THEME, VIEW MODE & STAFF OPTIONS
         // =========================================================================
         function initTheme() {
             const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -829,6 +850,11 @@
             html.classList.toggle('dark');
             localStorage.setItem(THEME_STORAGE_KEY, html.classList.contains('dark') ? 'dark' : 'light');
             lucide.createIcons();
+        }
+
+        function populateAssigneeSelect() {
+            const select = document.getElementById('edit-assignee');
+            select.innerHTML = IT_STAFF_LIST.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
         }
 
         function setViewMode(mode) {
@@ -853,7 +879,7 @@
         }
 
         // =========================================================================
-        // 3. GOOGLE APPS SCRIPT API (doGet & doPost)
+        // 3. GOOGLE APPS SCRIPT API (STALE-WHILE-REVALIDATE & OPTIMISTIC UI)
         // =========================================================================
         function getWebAppUrl() {
             const savedUrl = localStorage.getItem(API_URL_STORAGE_KEY);
@@ -888,30 +914,34 @@
             updateConnectionUI();
             const webAppUrl = getWebAppUrl();
 
+            const localRaw = localStorage.getItem(STORAGE_KEY);
+            if (localRaw) {
+                try {
+                    cachedTickets = JSON.parse(localRaw);
+                    renderTickets();
+                } catch (e) {}
+            }
+
             if (!isLiveMode()) {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_TICKETS));
-                    cachedTickets = [...DEFAULT_TICKETS];
-                } else {
-                    try {
-                        cachedTickets = JSON.parse(raw);
-                    } catch (e) {
-                        cachedTickets = [...DEFAULT_TICKETS];
-                    }
+                if (!localRaw) {
+                    saveLocalTickets([...DEFAULT_TICKETS]);
+                    renderTickets();
                 }
-                renderTickets();
                 if (showNotification) showToast('ซิงก์ข้อมูลจาก Local Demo เรียบร้อยแล้ว', 'info');
                 return;
             }
 
-            setLoadingState(true);
+            const hasCache = cachedTickets.length > 0;
+            if (!hasCache) setLoadingState(true);
+            else document.getElementById('sync-icon')?.classList.add('animate-spin');
+
             try {
                 const response = await fetch(webAppUrl, { method: 'GET' });
                 const result = await response.json();
 
                 if (result.status === 'success' && Array.isArray(result.tickets)) {
                     cachedTickets = result.tickets.map(row => normalizeSheetTicket(row));
+                    saveLocalTickets(cachedTickets);
                     renderTickets();
                     if (showNotification) showToast(`ซิงก์ข้อมูลสำเร็จ (${cachedTickets.length} รายการ)`, 'success');
                 } else {
@@ -919,11 +949,37 @@
                 }
             } catch (error) {
                 console.error('doGet Error:', error);
-                showToast('ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ: ' + error.message, 'error');
+                if (showNotification || !hasCache) {
+                    showToast('ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ: ' + error.message, 'error');
+                }
                 renderTickets();
             } finally {
                 setLoadingState(false);
             }
+        }
+
+        function extractDriveImageInfo(rawDescription) {
+            const text = String(rawDescription || '');
+            const urlMatch = text.match(/https:\/\/drive\.google\.com\/[^\s\]]+/);
+            const legacyMatch = text.match(/\[ไฟล์แนบ:\s*([^\]]+)\]/);
+
+            let cleanDescription = text
+                .replace(/\n?\[ดูรูปภาพแนบ:\s*https:\/\/drive\.google\.com\/[^\]]+\]/g, '')
+                .replace(/\n?\[ไฟล์แนบ:\s*[^\]]+\]/g, '')
+                .trim();
+
+            if (urlMatch) {
+                const driveUrl = urlMatch[0].trim();
+                const idMatch = driveUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || driveUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                const directImgUrl = idMatch ? `https://lh3.googleusercontent.com/d/${idMatch[1]}=w1200` : driveUrl;
+                return { cleanDescription, driveLink: driveUrl, imageUrl: directImgUrl, attachmentName: 'รูปภาพแนบจาก Google Drive' };
+            }
+
+            if (legacyMatch) {
+                return { cleanDescription, driveLink: '', imageUrl: '', attachmentName: legacyMatch[1].trim() };
+            }
+
+            return { cleanDescription, driveLink: '', imageUrl: '', attachmentName: '' };
         }
 
         function normalizeSheetTicket(row) {
@@ -932,6 +988,7 @@
             const assignee = row.Assignee || row.assignee || 'รอการมอบหมาย (Unassigned)';
             const resolution = row.Resolution || row.resolution || '';
             const status = row.Status || row.status || 'Open';
+            const parsedMedia = extractDriveImageInfo(row.Description || row.description || '-');
 
             const logs = [
                 {
@@ -952,7 +1009,7 @@
             return {
                 id: incId,
                 subject: row.Subject || row.subject || '(ไม่มีหัวข้อ)',
-                description: row.Description || row.description || '-',
+                description: parsedMedia.cleanDescription || '-',
                 category: row.Category || row.category || 'Other',
                 priority: SLA_MAP[row.Priority] ? row.Priority : 'Medium',
                 status: STATUS_MAP[status] ? status : 'Open',
@@ -960,7 +1017,9 @@
                 department: row.Department || row.department || '-',
                 contact: row.Contact || row.contact || 'ระบุในข้อมูลผู้แจ้ง',
                 assignee: assignee === '-' ? 'รอการมอบหมาย (Unassigned)' : assignee,
-                attachment: row.Attachment || '',
+                imageUrl: parsedMedia.imageUrl,
+                driveLink: parsedMedia.driveLink,
+                attachment: parsedMedia.attachmentName,
                 resolution: resolution,
                 createdAt: createdAt,
                 logs: row.logs || logs
@@ -995,7 +1054,7 @@
 
         function resetDemoData() {
             localStorage.removeItem(API_URL_STORAGE_KEY);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_TICKETS));
+            saveLocalTickets([...DEFAULT_TICKETS]);
             currentStatusFilter = 'ALL';
             document.getElementById('search-input').value = '';
             document.getElementById('priority-filter').value = 'ALL';
@@ -1006,7 +1065,7 @@
         }
 
         // =========================================================================
-        // 4. RENDERING KPIs, TABLE & CARDS
+        // 4. RENDERING KPIs, TABLE (WITH INLINE IT ASSIGNEE) & CARDS
         // =========================================================================
         function filterByStatus(status) {
             currentStatusFilter = status;
@@ -1038,12 +1097,52 @@
             return colors[Math.abs(hash) % colors.length];
         }
 
+        async function quickAssignStaff(ticketId, selectedStaff) {
+            const tickets = getTickets();
+            const idx = tickets.findIndex(t => t.id === ticketId);
+            if (idx === -1) return;
+
+            const ticket = tickets[idx];
+            if (ticket.assignee === selectedStaff) return;
+
+            const nowStr = getFormattedNow();
+            const isAssigned = selectedStaff !== 'รอการมอบหมาย (Unassigned)';
+            const nextStatus = (isAssigned && ticket.status === 'Open') ? 'In Progress' : ticket.status;
+            const noteMsg = isAssigned ? `มอบหมายเคสให้ ${selectedStaff} รับผิดชอบ` : 'ยกเลิกการมอบหมายผู้รับผิดชอบ';
+
+            ticket.assignee = selectedStaff;
+            ticket.status = nextStatus;
+            ticket.resolution = noteMsg;
+            ticket.logs.push({ time: nowStr, actor: selectedStaff, action: noteMsg });
+            tickets[idx] = ticket;
+            saveLocalTickets(tickets);
+            renderTickets();
+            showToast(`มอบหมาย ${ticketId} ให้ ${selectedStaff.split(' ')[0]} แล้ว`, 'success');
+
+            if (isLiveMode()) {
+                try {
+                    await fetch(getWebAppUrl(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'update',
+                            INC_ID: ticketId,
+                            Status: nextStatus,
+                            Assignee: isAssigned ? selectedStaff : '-',
+                            Resolution: `${noteMsg} (${nowStr})`
+                        })
+                    });
+                } catch (e) {
+                    showToast('ซิงก์การมอบหมายลง Sheets ไม่สำเร็จ: ' + e.message, 'error');
+                }
+            }
+        }
+
         function renderTickets() {
             const tickets = getTickets();
             const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
             const priorityFilter = document.getElementById('priority-filter').value;
 
-            // Update KPIs & Progress Bars
             const total = tickets.length;
             const openCount = tickets.filter(t => t.status === 'Open').length;
             const progressCount = tickets.filter(t => t.status === 'In Progress').length;
@@ -1061,7 +1160,6 @@
             const resolveRate = total ? Math.round((resolvedCount / total) * 100) : 100;
             document.getElementById('hero-resolve-rate').textContent = `${resolveRate}%`;
 
-            // Filter
             const filtered = tickets.filter(t => {
                 const matchStatus = currentStatusFilter === 'ALL' || t.status === currentStatusFilter;
                 const matchPriority = priorityFilter === 'ALL' || t.priority === priorityFilter;
@@ -1069,7 +1167,8 @@
                     t.id.toLowerCase().includes(searchQuery) ||
                     t.subject.toLowerCase().includes(searchQuery) ||
                     t.requester.toLowerCase().includes(searchQuery) ||
-                    t.department.toLowerCase().includes(searchQuery);
+                    t.department.toLowerCase().includes(searchQuery) ||
+                    t.assignee.toLowerCase().includes(searchQuery);
                 return matchStatus && matchPriority && matchSearch;
             });
 
@@ -1087,12 +1186,16 @@
 
             emptyState.classList.add('hidden');
 
-            // Render Table Rows
             tbody.innerHTML = filtered.map(t => {
                 const st = STATUS_MAP[t.status] || STATUS_MAP['Open'];
                 const pr = SLA_MAP[t.priority] || SLA_MAP['Medium'];
                 const initial = (t.requester || 'U').trim().charAt(0).toUpperCase();
                 const avatarGrad = getAvatarColor(t.requester);
+                const hasImage = Boolean(t.imageUrl || t.driveLink || t.attachment);
+
+                const staffOptionsHtml = IT_STAFF_LIST.map(staff =>
+                    `<option value="${escapeHtml(staff)}" ${t.assignee === staff ? 'selected' : ''}>${escapeHtml(staff)}</option>`
+                ).join('');
 
                 return `
                     <tr onclick="openDetailModal('${escapeHtml(t.id)}')" class="group hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition cursor-pointer">
@@ -1107,8 +1210,11 @@
                         </td>
                         <td class="py-4 px-4 max-w-xs">
                             <div class="font-semibold text-slate-900 dark:text-white line-clamp-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${escapeHtml(t.subject)}</div>
-                            <div class="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
-                                <span>${escapeHtml(t.category)}</span>
+                            <div class="mt-1 flex items-center gap-1.5">
+                                <span class="inline-flex items-center text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                                    ${escapeHtml(t.category)}
+                                </span>
+                                ${hasImage ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded-md"><i data-lucide="image" class="w-3 h-3"></i> มีรูปแนบ</span>` : ''}
                             </div>
                         </td>
                         <td class="py-4 px-4 whitespace-nowrap">
@@ -1135,8 +1241,10 @@
                                 ${st.label}
                             </span>
                         </td>
-                        <td class="py-4 px-4 whitespace-nowrap text-xs text-slate-600 dark:text-slate-300">
-                            ${escapeHtml(t.assignee)}
+                        <td class="py-4 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+                            <select onchange="quickAssignStaff('${escapeHtml(t.id)}', this.value)" class="max-w-[190px] px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                                ${staffOptionsHtml}
+                            </select>
                         </td>
                         <td class="py-4 px-5 text-right whitespace-nowrap">
                             <button type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 hover:bg-indigo-500/20 px-3 py-1.5 rounded-lg transition">
@@ -1148,12 +1256,12 @@
                 `;
             }).join('');
 
-            // Render Grid / Mobile Cards
             gridList.innerHTML = filtered.map(t => {
                 const st = STATUS_MAP[t.status] || STATUS_MAP['Open'];
                 const pr = SLA_MAP[t.priority] || SLA_MAP['Medium'];
                 const initial = (t.requester || 'U').trim().charAt(0).toUpperCase();
                 const avatarGrad = getAvatarColor(t.requester);
+                const hasImage = Boolean(t.imageUrl || t.driveLink || t.attachment);
 
                 return `
                     <div onclick="openDetailModal('${escapeHtml(t.id)}')" class="group bg-white dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3">
@@ -1176,6 +1284,7 @@
                                     <span class="w-1.5 h-1.5 rounded-full ${pr.dot}"></span>
                                     ${escapeHtml(t.priority)}
                                 </span>
+                                ${hasImage ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md"><i data-lucide="image" class="w-3 h-3"></i> มีรูปแนบ</span>` : ''}
                             </div>
                         </div>
 
@@ -1186,7 +1295,7 @@
                                 </div>
                                 <div class="truncate">
                                     <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(t.requester)}</div>
-                                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(t.createdAt)}</div>
+                                    <div class="text-[10px] text-slate-400 truncate">IT: ${escapeHtml(t.assignee.split(' ')[0])}</div>
                                 </div>
                             </div>
                             <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 shrink-0 flex items-center gap-0.5">
@@ -1201,7 +1310,7 @@
         }
 
         // =========================================================================
-        // 5. CREATE TICKET MODAL & VISUAL SELECTORS
+        // 5. CREATE TICKET MODAL & IMAGE COMPRESSION FOR GOOGLE DRIVE
         // =========================================================================
         function selectCategory(category) {
             document.getElementById('req-category').value = category;
@@ -1230,18 +1339,72 @@
             });
         }
 
-        function handleFileSelect(input) {
-            const label = document.getElementById('file-name-display');
-            if (input.files && input.files[0]) {
-                label.textContent = `ไฟล์ที่เลือก: ${input.files[0].name}`;
-            } else {
-                label.textContent = 'คลิกเพื่อเลือกไฟล์ภาพหน้าจอ (PNG, JPG, PDF)';
+        function compressImageToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxDim = 1280;
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                        resolve(compressedDataUrl);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleFileSelect(input) {
+            if (!input.files || !input.files[0]) {
+                clearSelectedImage();
+                return;
             }
+            const file = input.files[0];
+            try {
+                const compressedBase64 = await compressImageToBase64(file);
+                pendingUploadFile = {
+                    name: file.name,
+                    base64: compressedBase64
+                };
+                document.getElementById('file-name-display').textContent = `เลือกไฟล์แล้ว: ${file.name}`;
+                document.getElementById('upload-preview-img').src = compressedBase64;
+                document.getElementById('upload-preview-name').textContent = file.name;
+                document.getElementById('upload-preview-box').classList.remove('hidden');
+                lucide.createIcons();
+            } catch (err) {
+                showToast('ไม่สามารถอ่านไฟล์รูปภาพได้ กรุณาลองไฟล์อื่น', 'error');
+            }
+        }
+
+        function clearSelectedImage() {
+            pendingUploadFile = null;
+            document.getElementById('req-file').value = '';
+            document.getElementById('file-name-display').textContent = 'คลิกเพื่อเลือกรูปภาพหน้าจอ (PNG, JPG, WEBP)';
+            document.getElementById('upload-preview-box').classList.add('hidden');
         }
 
         function openCreateModal() {
             document.getElementById('create-ticket-form').reset();
-            document.getElementById('file-name-display').textContent = 'คลิกเพื่อเลือกไฟล์ภาพหน้าจอ (PNG, JPG, PDF)';
+            clearSelectedImage();
             selectCategory('Hardware');
             selectPriority('Medium');
             document.getElementById('create-modal').classList.remove('hidden');
@@ -1280,7 +1443,7 @@
             const submitBtn = document.getElementById('create-submit-btn');
             const originalBtnHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>กำลังออกเลข INC...</span>`;
+            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${pendingUploadFile ? 'กำลังอัปโหลดรูปและออกเลข INC...' : 'กำลังออกเลข INC...'}</span>`;
             lucide.createIcons();
 
             const tickets = getTickets();
@@ -1294,8 +1457,6 @@
             const priority = document.getElementById('req-priority').value;
             const subject = document.getElementById('req-subject').value.trim();
             const description = document.getElementById('req-description').value.trim();
-            const fileInput = document.getElementById('req-file');
-            const fileName = (fileInput.files && fileInput.files[0]) ? fileInput.files[0].name : '';
 
             const newTicket = {
                 id: newIncId,
@@ -1304,11 +1465,13 @@
                 category,
                 priority,
                 status: 'Open',
-                requester: requesterName,
+                requester: `${requesterName} (${contactInfo})`,
                 department,
                 contact: contactInfo,
                 assignee: 'รอการมอบหมาย (Unassigned)',
-                attachment: fileName,
+                imageUrl: pendingUploadFile ? pendingUploadFile.base64 : '',
+                driveLink: '',
+                attachment: pendingUploadFile ? pendingUploadFile.name : '',
                 resolution: '',
                 createdAt: nowStr,
                 logs: [
@@ -1332,10 +1495,12 @@
                             Category: category,
                             Priority: priority,
                             Subject: subject,
-                            Description: fileName ? `${description}\n[ไฟล์แนบ: ${fileName}]` : description,
+                            Description: description,
                             Status: 'Open',
                             Assignee: '-',
-                            Resolution: ''
+                            Resolution: '',
+                            FileName: pendingUploadFile ? pendingUploadFile.name : '',
+                            FileData: pendingUploadFile ? pendingUploadFile.base64 : ''
                         }
                     };
 
@@ -1348,12 +1513,19 @@
                     if (result.status !== 'success') {
                         throw new Error(result.message || 'ไม่สามารถบันทึกข้อมูลลง Google Sheets ได้');
                     }
-                    await syncTickets(false);
-                } else {
-                    tickets.unshift(newTicket);
-                    saveLocalTickets(tickets);
-                    renderTickets();
+
+                    if (result.fileUrl) {
+                        newTicket.driveLink = result.fileUrl;
+                        const idMatch = result.fileUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                        if (idMatch) {
+                            newTicket.imageUrl = `https://lh3.googleusercontent.com/d/${idMatch[1]}=w1200`;
+                        }
+                    }
                 }
+
+                tickets.unshift(newTicket);
+                saveLocalTickets(tickets);
+                renderTickets();
 
                 closeCreateModal();
                 document.getElementById('created-inc-number').textContent = newIncId;
@@ -1398,7 +1570,7 @@
         }
 
         // =========================================================================
-        // 6. DETAIL MODAL & IT SUPPORT WORKFLOW
+        // 6. DETAIL MODAL, ATTACHED IMAGE VIEWER & IT SUPPORT CONSOLE
         // =========================================================================
         function updateStepperUI(status) {
             const sOpen = document.getElementById('step-open');
@@ -1432,6 +1604,21 @@
             }
         }
 
+        function handleDetailImgError() {
+            document.getElementById('detail-attached-img').classList.add('hidden');
+            document.getElementById('detail-img-fallback').classList.remove('hidden');
+        }
+
+        function openLightbox() {
+            if (!currentLightboxUrl) return;
+            document.getElementById('lightbox-img').src = currentLightboxUrl;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
         function openDetailModal(ticketId) {
             const ticket = getTickets().find(t => t.id === ticketId);
             if (!ticket) return;
@@ -1451,21 +1638,42 @@
             updateStepperUI(ticket.status);
 
             document.getElementById('detail-subject').textContent = ticket.subject;
-            document.getElementById('detail-requester').textContent = `${ticket.requester} (${ticket.contact})`;
+            document.getElementById('detail-requester').textContent = ticket.requester;
             document.getElementById('detail-dept').textContent = ticket.department;
             document.getElementById('detail-category').textContent = ticket.category;
             document.getElementById('detail-created').textContent = ticket.createdAt;
             document.getElementById('detail-description').textContent = ticket.description;
 
-            const attachBox = document.getElementById('detail-attachment-box');
-            if (ticket.attachment) {
-                attachBox.classList.remove('hidden');
-                document.getElementById('detail-attachment-name').textContent = `ไฟล์แนบ: ${ticket.attachment}`;
+            const viewerBox = document.getElementById('detail-image-viewer');
+            const imgEl = document.getElementById('detail-attached-img');
+            const fallbackEl = document.getElementById('detail-img-fallback');
+            const driveBtn = document.getElementById('detail-drive-link');
+
+            if (ticket.imageUrl || ticket.driveLink) {
+                viewerBox.classList.remove('hidden');
+                imgEl.classList.remove('hidden');
+                fallbackEl.classList.add('hidden');
+                currentLightboxUrl = ticket.imageUrl || ticket.driveLink;
+                imgEl.src = currentLightboxUrl;
+
+                if (ticket.driveLink) {
+                    driveBtn.href = ticket.driveLink;
+                    driveBtn.classList.remove('hidden');
+                } else {
+                    driveBtn.classList.add('hidden');
+                }
+            } else if (ticket.attachment) {
+                viewerBox.classList.remove('hidden');
+                imgEl.classList.add('hidden');
+                fallbackEl.classList.remove('hidden');
+                driveBtn.classList.add('hidden');
+                currentLightboxUrl = '';
+                document.getElementById('detail-img-fallback-text').textContent = `ชื่อไฟล์แนบ: ${ticket.attachment} (อัปโหลดก่อนเปิดใช้งาน Google Drive)`;
             } else {
-                attachBox.classList.add('hidden');
+                viewerBox.classList.add('hidden');
+                currentLightboxUrl = '';
             }
 
-            // Render Timeline
             const timelineEl = document.getElementById('detail-timeline');
             timelineEl.innerHTML = (ticket.logs || []).map(log => `
                 <div class="relative">
@@ -1475,13 +1683,14 @@
                 </div>
             `).join('');
 
-            // Populate Console Form
             document.getElementById('edit-ticket-id').value = ticket.id;
             document.getElementById('edit-status').value = ticket.status;
             const assigneeSelect = document.getElementById('edit-assignee');
             const hasOption = Array.from(assigneeSelect.options).some(o => o.value === ticket.assignee);
             assigneeSelect.value = hasOption ? ticket.assignee : 'รอการมอบหมาย (Unassigned)';
-            document.getElementById('edit-note').value = '';
+
+            const cleanNote = (ticket.resolution || '').replace(/\s*\(\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\)$/, '');
+            document.getElementById('edit-note').value = cleanNote;
 
             document.getElementById('detail-modal').classList.remove('hidden');
             lucide.createIcons();
@@ -1493,11 +1702,6 @@
 
         async function handleUpdateTicket(event) {
             event.preventDefault();
-            const updateBtn = document.getElementById('update-submit-btn');
-            const originalBtnHtml = updateBtn.innerHTML;
-            updateBtn.disabled = true;
-            updateBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>กำลังบันทึก...</span>`;
-            lucide.createIcons();
 
             const ticketId = document.getElementById('edit-ticket-id').value;
             const newStatus = document.getElementById('edit-status').value;
@@ -1506,11 +1710,7 @@
 
             const tickets = getTickets();
             const idx = tickets.findIndex(t => t.id === ticketId);
-            if (idx === -1) {
-                updateBtn.disabled = false;
-                updateBtn.innerHTML = originalBtnHtml;
-                return;
-            }
+            if (idx === -1) return;
 
             const ticket = tickets[idx];
             const oldStatus = ticket.status;
@@ -1522,13 +1722,27 @@
             if (oldAssignee !== newAssignee) changes.push(`มอบหมายงานให้ ${newAssignee}`);
 
             let logMessage = changes.join(' และ ');
-            if (noteText) logMessage = logMessage ? `${logMessage} — บันทึกเพิ่มเติม: ${noteText}` : noteText;
+            if (noteText) logMessage = logMessage ? `${logMessage} — ${noteText}` : noteText;
             if (!logMessage) logMessage = 'อัปเดตข้อมูล Ticket';
 
             const resolutionSummary = noteText || ticket.resolution || logMessage;
 
-            try {
-                if (isLiveMode()) {
+            ticket.status = newStatus;
+            ticket.assignee = newAssignee;
+            ticket.resolution = resolutionSummary;
+            ticket.logs.push({
+                time: nowStr,
+                actor: newAssignee !== 'รอการมอบหมาย (Unassigned)' ? newAssignee : 'IT Support Admin',
+                action: logMessage
+            });
+            tickets[idx] = ticket;
+            saveLocalTickets(tickets);
+            renderTickets();
+            closeDetailModal();
+            showToast(`บันทึกการอัปเดต ${ticketId} เรียบร้อยแล้ว`, 'success');
+
+            if (isLiveMode()) {
+                try {
                     const payload = {
                         action: 'update',
                         INC_ID: ticketId,
@@ -1544,32 +1758,12 @@
                     });
                     const result = await response.json();
                     if (result.status !== 'success') {
-                        throw new Error(result.message || 'อัปเดตข้อมูลไม่สำเร็จ');
+                        throw new Error(result.message || 'อัปเดตข้อมูลลง Sheets ไม่สำเร็จ');
                     }
-                    await syncTickets(false);
-                } else {
-                    ticket.status = newStatus;
-                    ticket.assignee = newAssignee;
-                    ticket.resolution = resolutionSummary;
-                    ticket.logs.push({
-                        time: nowStr,
-                        actor: newAssignee !== 'รอการมอบหมาย (Unassigned)' ? newAssignee : 'IT Support Admin',
-                        action: logMessage
-                    });
-                    tickets[idx] = ticket;
-                    saveLocalTickets(tickets);
-                    renderTickets();
+                } catch (error) {
+                    console.error('doPost update error:', error);
+                    showToast('ซิงก์ข้อมูลลง Google Sheets ไม่สำเร็จ: ' + error.message, 'error');
                 }
-
-                closeDetailModal();
-                showToast(`อัปเดตสถานะ ${ticketId} เรียบร้อยแล้ว`, 'success');
-            } catch (error) {
-                console.error('doPost update error:', error);
-                showToast('อัปเดตไม่สำเร็จ: ' + error.message, 'error');
-            } finally {
-                updateBtn.disabled = false;
-                updateBtn.innerHTML = originalBtnHtml;
-                lucide.createIcons();
             }
         }
 
@@ -1637,6 +1831,7 @@
         // Initialize App on Load
         window.addEventListener('DOMContentLoaded', () => {
             initTheme();
+            populateAssigneeSelect();
             updateTabUI();
             setViewMode('table');
             syncTickets(false);
